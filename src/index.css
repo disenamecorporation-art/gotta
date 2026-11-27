@@ -1,0 +1,153 @@
+@import "tailwindcss";
+
+:root {
+  --bg-primary: #FFFFFF;
+  --bg-warm: #FAFAF8;
+  --bg-surface: #F5F5F3;
+  --text-primary: #3B3B3F;
+  --text-secondary: #6B6B70;
+  --gold-primary: #C99A3B;
+  --gold-light: #E0B25A;
+  --gold-dark: #A97A24;
+  --gold-gradient: linear-gradient(135deg, #E0B25A 0%, #C99A3B 50%, #A97A24 100%);
+  --gold-border: rgba(201, 154, 59, 0.25);
+  --card-shadow: 0 10px 40px rgba(0, 0, 0, 0.06);
+}
+
+@layer base {
+  html {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    color: var(--text-primary);
+    background-color: var(--bg-primary);
+    scroll-behavior: auto;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: 'Outfit', system-ui, sans-serif;
+  }
+
+  *:focus-visible {
+    outline: 2px solid var(--gold-primary);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+}
+
+/* Lenis smooth scroll integration */
+html.lenis, html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+/* Corporate luxury gold text gradient with shimmer sweep */
+.text-gold-gradient {
+  background: linear-gradient(
+    110deg,
+    #B68427 0%,
+    #C99A3B 32%,
+    #F3D084 50%,
+    #C99A3B 68%,
+    #A97A24 100%
+  );
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.text-gold-shimmer {
+  animation: goldShimmer 4.8s ease-in-out infinite;
+}
+
+@keyframes goldShimmer {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+/* Gold primary button styling with crossing light sheen */
+.btn-gold-primary {
+  position: relative;
+  overflow: hidden;
+  background: var(--gold-gradient);
+  box-shadow: 0 8px 24px -6px rgba(169, 122, 36, 0.42);
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.btn-gold-primary::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 75%;
+  height: 100%;
+  background: linear-gradient(
+    105deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.42) 50%,
+    transparent 100%
+  );
+  transform: skewX(-20deg);
+  transition: left 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.btn-gold-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 30px -8px rgba(169, 122, 36, 0.55);
+}
+
+.btn-gold-primary:hover::after {
+  left: 145%;
+}
+
+.btn-gold-primary:active {
+  transform: translateY(0);
+}
+
+/* Eyebrow typography */
+.eyebrow-gold {
+  font-family: 'Outfit', system-ui, sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--gold-primary);
+}
+
+/* Card shadow matching screenshot */
+.gotta-card {
+  background-color: #FFFFFF;
+  box-shadow: var(--card-shadow);
+  border: 1px solid rgba(59, 59, 63, 0.05);
+}
+
+.gotta-card:hover {
+  border-color: rgba(201, 154, 59, 0.45);
+  box-shadow: 0 20px 50px -12px rgba(201, 154, 59, 0.18), 0 8px 24px rgba(0, 0, 0, 0.05);
+}
+
+/* Custom reduced motion safeguards */
+@media (prefers-reduced-motion: reduce) {
+  .text-gold-shimmer {
+    animation: none;
+  }
+  .btn-gold-primary::after {
+    display: none;
+  }
+}

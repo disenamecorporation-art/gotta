@@ -1,0 +1,6 @@
+{
+  "name": "GOTTA STRATEGY",
+  "description": "Firma de consultoría en estrategia fiscal, contabilidad corporativa e ingeniería y análisis de costos en Caracas, Venezuela.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
