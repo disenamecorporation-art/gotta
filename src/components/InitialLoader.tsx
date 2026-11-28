@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
+import { Logo } from './Logo';
 
 interface InitialLoaderProps {
   onComplete: () => void;
@@ -18,7 +19,7 @@ export const InitialLoader: React.FC<InitialLoaderProps> = ({ onComplete }) => {
     const timer = window.setTimeout(() => {
       setVisible(false);
       onComplete();
-    }, 980);
+    }, 1050);
 
     return () => {
       window.clearTimeout(timer);
@@ -35,73 +36,46 @@ export const InitialLoader: React.FC<InitialLoaderProps> = ({ onComplete }) => {
             clipPath: 'inset(0% 0% 100% 0%)',
             transition: { duration: 0.65, ease: [0.76, 0, 0.24, 1] },
           }}
-          className="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-white"
+          className="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-gradient-to-b from-white via-[#FCFBF8] to-white px-6"
           aria-hidden="true"
         >
+          {/* Subtle warm champagne glow behind the authentic GOTTA logo */}
+          <motion.div
+            initial={{ opacity: 0, scale: 0.75 }}
+            animate={{ opacity: 1, scale: 1.08 }}
+            transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
+            className="pointer-events-none absolute w-72 h-72 rounded-full bg-[radial-gradient(circle,rgba(224,178,90,0.22)_0%,rgba(224,178,90,0)_70%)] blur-2xl"
+          />
+
           <div className="relative flex flex-col items-center">
-            <svg
-              viewBox="0 0 80 80"
-              fill="none"
-              xmlns="http://www.w3.org/2000/svg"
-              className="w-20 h-20"
-            >
-              <defs>
-                <linearGradient id="loaderGold" x1="10" y1="8" x2="70" y2="72" gradientUnits="userSpaceOnUse">
-                  <stop offset="0%" stopColor="#E0B25A" />
-                  <stop offset="50%" stopColor="#C99A3B" />
-                  <stop offset="100%" stopColor="#A97A24" />
-                </linearGradient>
-              </defs>
-
-              {/* Outer hexagon shield stroke draw */}
-              <motion.path
-                d="M40 8L68 24V56L40 72L12 56V24L40 8Z"
-                stroke="url(#loaderGold)"
-                strokeWidth="2.5"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                initial={{ pathLength: 0, opacity: 0.4 }}
-                animate={{ pathLength: 1, opacity: 1 }}
-                transition={{ duration: 0.72, ease: [0.22, 1, 0.36, 1] }}
-              />
-
-              {/* Inner G-S monogram stroke draw */}
-              <motion.path
-                d="M52 27L40 20L24 29V51L40 60L56 51V40L40 31L28 38"
-                stroke="#3B3B3F"
-                strokeWidth="2.6"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                initial={{ pathLength: 0 }}
-                animate={{ pathLength: 1 }}
-                transition={{ duration: 0.78, delay: 0.14, ease: [0.22, 1, 0.36, 1] }}
-              />
-
-              {/* Gold S highlight ribbon */}
-              <motion.path
-                d="M27 36L52 22M28 45L53 59"
-                stroke="url(#loaderGold)"
-                strokeWidth="2.4"
-                strokeLinecap="round"
-                initial={{ pathLength: 0 }}
-                animate={{ pathLength: 1 }}
-                transition={{ duration: 0.55, delay: 0.32, ease: [0.22, 1, 0.36, 1] }}
-              />
-            </svg>
-
+            {/* Exact GOTTA STRATEGY brand logo with smooth editorial reveal & golden sheen */}
             <motion.div
-              initial={{ opacity: 0, y: 8 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
-              className="mt-4 flex flex-col items-center"
+              initial={{ opacity: 0, scale: 0.9, y: 10 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+              className="relative overflow-hidden px-4 py-2"
             >
-              <span className="font-display text-lg font-bold tracking-[0.26em] text-[#3B3B3F]">
-                GOTTA
-              </span>
-              <span className="font-display text-[10px] font-semibold tracking-[0.48em] text-[#C99A3B] mt-0.5">
-                STRATEGY
-              </span>
+              <Logo size="xl" />
+
+              {/* Soft diagonal metallic gold shimmer sweep across the logo */}
+              <motion.span
+                initial={{ x: '-120%' }}
+                animate={{ x: '160%' }}
+                transition={{ duration: 0.9, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
+                className="pointer-events-none absolute inset-y-0 w-1/2 -skew-x-12 bg-gradient-to-r from-transparent via-white/75 to-transparent"
+              />
             </motion.div>
+
+            {/* Ultra-fine metallic gold loading progress bar */}
+            <div className="mt-5 w-44 sm:w-52 h-[2px] rounded-full bg-[#C99A3B]/18 overflow-hidden">
+              <motion.div
+                initial={{ scaleX: 0 }}
+                animate={{ scaleX: 1 }}
+                transition={{ duration: 0.88, ease: [0.22, 1, 0.36, 1] }}
+                style={{ transformOrigin: '0% 50%' }}
+                className="h-full w-full bg-gradient-to-r from-[#E5B85B] via-[#C99A3B] to-[#A97A24]"
+              />
+            </div>
           </div>
         </motion.div>
       )}

@@ -10,6 +10,7 @@ import { Hero } from './components/Hero';
 import { Services } from './components/Services';
 import { CompanyPillars3D } from './components/CompanyPillars3D';
 import { WhyUs } from './components/WhyUs';
+import { LuxuryCta3D } from './components/LuxuryCta3D';
 import { Stats } from './components/Stats';
 import { CtaBanner } from './components/CtaBanner';
 import { Footer } from './components/Footer';
@@ -190,6 +191,11 @@ export default function App() {
                 />
 
                 <WhyUs onLearnMore={() => handleNavigate('#nosotros')} />
+
+                <LuxuryCta3D
+                  onOpenConsultation={() => openConsultation()}
+                  onExploreServices={() => handleNavigate('#servicios')}
+                />
 
                 <Stats />
 

@@ -84,8 +84,6 @@ export const WhyUs: React.FC<WhyUsProps> = ({ onLearnMore }) => {
 
           {/* Column 2: Editorial Copy & CTA */}
           <Reveal variant="fade-up" delay={0.1} className="lg:col-span-4">
-            <p className="eyebrow-gold mb-3">{WHY_US_SECTION.eyebrow}</p>
-
             <h2 className="font-display font-medium text-[30px] sm:text-[36px] xl:text-[38px] leading-[1.15] tracking-[-0.015em] text-[#3B3B3F] text-balance">
               <span className="block">{WHY_US_SECTION.titleLine1}</span>
               <span>

@@ -43,7 +43,6 @@ export const ExperiencePageView: React.FC<ExperiencePageViewProps> = ({
         </button>
 
         <Reveal variant="fade-up" className="max-w-3xl">
-          <p className="eyebrow-gold mb-3">TRAYECTORIA Y CASOS DE ÉXITO</p>
           <h1 className="font-display font-medium text-[34px] sm:text-[46px] lg:text-[52px] leading-[1.1] tracking-[-0.02em] text-[#3B3B3F] text-balance">
             Resultados medibles en{' '}
             <GoldHighlight className="font-semibold">múltiples industrias</GoldHighlight>
@@ -144,7 +143,6 @@ export const ExperiencePageView: React.FC<ExperiencePageViewProps> = ({
 
         {/* Client Testimonials */}
         <div className="mt-8">
-          <p className="eyebrow-gold mb-2">VOCES DE NUESTROS CLIENTES</p>
           <h2 className="font-display text-[26px] sm:text-[32px] font-medium text-[#3B3B3F] mb-6">
             Confianza construida con{' '}
             <GoldHighlight className="font-semibold">resultados verificables</GoldHighlight>

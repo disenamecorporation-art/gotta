@@ -324,14 +324,8 @@ export const Services: React.FC<ServicesProps> = ({ onSelectService }) => {
       className="relative z-10 py-14 sm:py-20 bg-gradient-to-b from-white via-[#FAFAF8]/60 to-white"
     >
       <div className="max-w-[1240px] mx-auto px-5 sm:px-8">
-        {/* Centered Eyebrow with Golden Side Rules */}
+        {/* Centered Section Heading */}
         <Reveal variant="fade-up" className="text-center">
-          <div className="flex items-center justify-center gap-4 mb-3.5">
-            <span className="h-[1px] w-14 sm:w-28 bg-gradient-to-r from-transparent via-[#C99A3B]/45 to-[#C99A3B]/75" />
-            <span className="eyebrow-gold whitespace-nowrap">{SERVICES_SECTION.eyebrow}</span>
-            <span className="h-[1px] w-14 sm:w-28 bg-gradient-to-l from-transparent via-[#C99A3B]/45 to-[#C99A3B]/75" />
-          </div>
-
           <h2 className="font-display font-medium text-[28px] sm:text-[36px] lg:text-[40px] leading-[1.18] tracking-[-0.015em] text-[#3B3B3F] text-balance max-w-3xl mx-auto">
             {SERVICES_SECTION.titlePrefix}
             <GoldHighlight className="font-semibold">{SERVICES_SECTION.titleHighlight}</GoldHighlight>

@@ -86,7 +86,6 @@ export const ContactPageView: React.FC<ContactPageViewProps> = ({ onBackHome }) 
         </button>
 
         <Reveal variant="fade-up" className="max-w-3xl">
-          <p className="eyebrow-gold mb-3">CONTACTO CORPORATIVO</p>
           <h1 className="font-display font-medium text-[34px] sm:text-[46px] lg:text-[52px] leading-[1.1] tracking-[-0.02em] text-[#3B3B3F] text-balance">
             Hablemos sobre el futuro{' '}
             <GoldHighlight className="font-semibold">financiero de tu empresa</GoldHighlight>
@@ -330,7 +329,6 @@ export const ContactPageView: React.FC<ContactPageViewProps> = ({ onBackHome }) 
                     <div className="w-16 h-16 rounded-full bg-[#C99A3B]/15 flex items-center justify-center mb-4">
                       <CheckCircle2 className="w-9 h-9 text-[#C99A3B]" />
                     </div>
-                    <p className="eyebrow-gold mb-2">SOLICITUD CONFIRMADA</p>
                     <h2 className="font-display text-[26px] font-semibold text-[#3B3B3F]">
                       Gracias, {form.nombre}
                     </h2>
@@ -355,10 +353,7 @@ export const ContactPageView: React.FC<ContactPageViewProps> = ({ onBackHome }) 
               {/* Direct Channels Sidebar */}
               <div className="lg:col-span-4 rounded-3xl bg-[#181B24] text-white p-7 sm:p-8 flex flex-col justify-between">
                 <div>
-                  <p className="font-display text-[11px] font-semibold tracking-[0.26em] uppercase text-[#E6BD6A]">
-                    CANALES DIRECTOS
-                  </p>
-                  <h2 className="font-display text-[22px] font-medium mt-2">
+                  <h2 className="font-display text-[22px] font-medium">
                     Atención Ejecutiva en Caracas
                   </h2>
                   <p className="mt-2.5 text-[14px] text-white/75 leading-relaxed">
@@ -418,7 +413,6 @@ export const ContactPageView: React.FC<ContactPageViewProps> = ({ onBackHome }) 
               className="mt-8 grid grid-cols-1 lg:grid-cols-12 gap-7"
             >
               <div className="lg:col-span-6 rounded-3xl bg-white p-7 sm:p-9 border border-[#C99A3B]/20 shadow-[0_12px_40px_rgba(0,0,0,0.05)]">
-                <p className="eyebrow-gold mb-2">SEDE CARACAS</p>
                 <h2 className="font-display text-[24px] font-semibold text-[#3B3B3F]">
                   Distrito Financiero Las Mercedes
                 </h2>
@@ -447,10 +441,7 @@ export const ContactPageView: React.FC<ContactPageViewProps> = ({ onBackHome }) 
                   className="pointer-events-none absolute -bottom-16 -right-16 w-64 h-64 rounded-full bg-[#C99A3B]/25 blur-3xl"
                 />
                 <div className="relative z-10">
-                  <p className="font-display text-[11px] font-semibold tracking-[0.26em] uppercase text-[#E6BD6A]">
-                    COBERTURA NACIONAL
-                  </p>
-                  <h3 className="font-display text-[24px] font-medium mt-2">
+                  <h3 className="font-display text-[24px] font-medium">
                     Presencia Ejecutiva en Toda Venezuela
                   </h3>
                   <p className="mt-3 text-[14.5px] leading-relaxed text-white/75">
@@ -483,7 +474,6 @@ export const ContactPageView: React.FC<ContactPageViewProps> = ({ onBackHome }) 
               transition={{ duration: 0.35 }}
               className="mt-8 rounded-3xl bg-white p-7 sm:p-9 border border-[#C99A3B]/20 shadow-[0_12px_40px_rgba(0,0,0,0.05)]"
             >
-              <p className="eyebrow-gold mb-2">DUDAS FRECUENTES</p>
               <h2 className="font-display text-[24px] font-semibold text-[#3B3B3F] mb-5">
                 Todo lo que necesitas saber antes de comenzar
               </h2>

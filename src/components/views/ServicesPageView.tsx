@@ -37,7 +37,6 @@ export const ServicesPageView: React.FC<ServicesPageViewProps> = ({
 
         {/* Page Heading */}
         <Reveal variant="fade-up" className="max-w-3xl">
-          <p className="eyebrow-gold mb-3">PORTAFOLIO DE SERVICIOS</p>
           <h1 className="font-display font-medium text-[34px] sm:text-[46px] lg:text-[52px] leading-[1.1] tracking-[-0.02em] text-[#3B3B3F] text-balance">
             Especialidades diseñadas para{' '}
             <GoldHighlight className="font-semibold">control y rentabilidad</GoldHighlight>
@@ -93,7 +92,6 @@ export const ServicesPageView: React.FC<ServicesPageViewProps> = ({
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 items-stretch">
               <div className="lg:col-span-8 rounded-3xl bg-white p-7 sm:p-9 border border-[#C99A3B]/20 shadow-[0_14px_45px_rgba(0,0,0,0.05)] flex flex-col justify-between">
                 <div>
-                  <p className="eyebrow-gold mb-2">ÁREA DE PRÁCTICA</p>
                   <h2 className="font-display text-[26px] sm:text-[32px] font-semibold text-[#3B3B3F] leading-tight">
                     {current.title}
                   </h2>
@@ -128,10 +126,7 @@ export const ServicesPageView: React.FC<ServicesPageViewProps> = ({
                   className="pointer-events-none absolute -top-20 -right-20 w-56 h-56 rounded-full bg-[#C99A3B]/20 blur-3xl"
                 />
                 <div className="relative z-10">
-                  <p className="font-display text-[11px] font-semibold tracking-[0.26em] uppercase text-[#E6BD6A]">
-                    IMPACTO COMPROBADO
-                  </p>
-                  <h3 className="font-display text-[20px] font-medium mt-2 text-white">
+                  <h3 className="font-display text-[20px] font-medium text-white">
                     Resultados que respaldan cada proyecto
                   </h3>
                 </div>
@@ -153,7 +148,6 @@ export const ServicesPageView: React.FC<ServicesPageViewProps> = ({
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-7">
               {/* Deliverables */}
               <div className="lg:col-span-5 rounded-3xl bg-[#FAFAF8] p-7 sm:p-8 border border-[#3B3B3F]/6">
-                <p className="eyebrow-gold mb-2">ALCANCE TÉCNICO</p>
                 <h3 className="font-display text-[22px] font-semibold text-[#3B3B3F] mb-5">
                   Entregables clave
                 </h3>
@@ -172,7 +166,6 @@ export const ServicesPageView: React.FC<ServicesPageViewProps> = ({
 
               {/* 4-Step Methodology */}
               <div className="lg:col-span-7 rounded-3xl bg-white p-7 sm:p-8 border border-[#C99A3B]/20 shadow-[0_10px_36px_rgba(0,0,0,0.04)]">
-                <p className="eyebrow-gold mb-2">PROCESO DE INTERVENCIÓN</p>
                 <h3 className="font-display text-[22px] font-semibold text-[#3B3B3F] mb-5">
                   Cómo lo ejecutamos en 4 fases
                 </h3>
@@ -199,7 +192,6 @@ export const ServicesPageView: React.FC<ServicesPageViewProps> = ({
 
             {/* Service FAQs Accordion */}
             <div className="rounded-3xl bg-white p-7 sm:p-8 border border-[#3B3B3F]/8 shadow-[0_10px_34px_rgba(0,0,0,0.04)]">
-              <p className="eyebrow-gold mb-2">RESOLVEMOS TUS DUDAS</p>
               <h3 className="font-display text-[22px] font-semibold text-[#3B3B3F] mb-5">
                 Preguntas frecuentes sobre {current.shortLabel}
               </h3>

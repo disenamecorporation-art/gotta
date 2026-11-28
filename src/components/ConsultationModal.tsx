@@ -146,7 +146,6 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({
               <>
                 <div className="mb-6">
                   <Logo size="sm" className="mb-4" />
-                  <p className="eyebrow-gold mb-1.5">AGENDA TU REUNIÓN</p>
                   <h2
                     id="consultation-modal-title"
                     className="font-display text-[26px] sm:text-[30px] font-medium text-[#3B3B3F] leading-tight"
@@ -340,7 +339,6 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({
                   <CheckCircle2 className="w-9 h-9 text-[#C99A3B]" strokeWidth={1.8} />
                 </motion.div>
 
-                <p className="eyebrow-gold mb-2">SOLICITUD RECIBIDA</p>
                 <h3 className="font-display text-[26px] font-medium text-[#3B3B3F]">
                   Gracias, <span className="text-gold-gradient font-semibold">{form.nombre}</span>
                 </h3>

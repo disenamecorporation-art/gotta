@@ -51,7 +51,6 @@ export const LegalModal: React.FC<LegalModalProps> = ({ docType, onClose }) => {
               <X className="w-4 h-4" />
             </button>
 
-            <p className="eyebrow-gold mb-2">GOTTA STRATEGY</p>
             <h2
               id="legal-modal-title"
               className="font-display text-[24px] font-semibold text-[#3B3B3F]"

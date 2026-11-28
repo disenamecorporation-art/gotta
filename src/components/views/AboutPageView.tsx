@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ArrowLeft, Award, Compass, ShieldCheck, Users } from 'lucide-react';
+import { ArrowLeft, Award, Compass, Users } from 'lucide-react';
 import { ASSETS } from '../../data/content';
 import { ABOUT_TABS } from '../../data/detailedContent';
 import { GoldHighlight, Reveal } from '../Reveal';
@@ -38,7 +38,6 @@ export const AboutPageView: React.FC<AboutPageViewProps> = ({
         </button>
 
         <Reveal variant="fade-up" className="max-w-3xl">
-          <p className="eyebrow-gold mb-3">SOBRE GOTTA STRATEGY</p>
           <h1 className="font-display font-medium text-[34px] sm:text-[46px] lg:text-[52px] leading-[1.1] tracking-[-0.02em] text-[#3B3B3F] text-balance">
             Más que consultores, somos{' '}
             <GoldHighlight className="font-semibold">aliados de junta directiva</GoldHighlight>
@@ -99,7 +98,9 @@ export const AboutPageView: React.FC<AboutPageViewProps> = ({
                   <div className="rounded-3xl bg-white p-7 border border-[#C99A3B]/20 shadow-[0_10px_35px_rgba(0,0,0,0.04)] flex flex-col justify-between">
                     <div>
                       <Compass className="w-7 h-7 text-[#C99A3B] mb-4" strokeWidth={1.6} />
-                      <p className="eyebrow-gold mb-2">NUESTRA MISIÓN</p>
+                      <h2 className="font-display text-[19px] font-semibold text-[#3B3B3F] mb-2">
+                        Nuestra Misión
+                      </h2>
                       <p className="text-[14.5px] leading-[1.7] text-[#55555B]">
                         {ABOUT_TABS.firma.mission}
                       </p>
@@ -108,9 +109,9 @@ export const AboutPageView: React.FC<AboutPageViewProps> = ({
                   <div className="rounded-3xl bg-[#181B24] text-white p-7 flex flex-col justify-between">
                     <div>
                       <Award className="w-7 h-7 text-[#E6BD6A] mb-4" strokeWidth={1.6} />
-                      <p className="font-display text-[11px] font-semibold tracking-[0.26em] uppercase text-[#E6BD6A] mb-2">
-                        NUESTRA VISIÓN
-                      </p>
+                      <h2 className="font-display text-[19px] font-semibold text-[#E6BD6A] mb-2">
+                        Nuestra Visión
+                      </h2>
                       <p className="text-[14.5px] leading-[1.7] text-white/80">
                         {ABOUT_TABS.firma.vision}
                       </p>
@@ -171,10 +172,6 @@ export const AboutPageView: React.FC<AboutPageViewProps> = ({
 
               <div className="rounded-3xl bg-[#FAFAF8] border border-[#C99A3B]/20 p-7 sm:p-9 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
                 <div className="max-w-xl">
-                  <div className="flex items-center gap-2 text-[#C99A3B] mb-2">
-                    <ShieldCheck className="w-5 h-5" />
-                    <span className="eyebrow-gold">ENFOQUE INTEGRAL</span>
-                  </div>
                   <h3 className="font-display text-[22px] font-semibold text-[#3B3B3F]">
                     ¿Quieres aplicar nuestra metodología 360° en tu organización?
                   </h3>

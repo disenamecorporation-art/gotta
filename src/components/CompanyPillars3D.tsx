@@ -158,8 +158,6 @@ const Pillar3DCard: React.FC<PillarCardProps> = ({ pillar, index, onSelect }) =>
 
       {/* Corporate Value Copy */}
       <div className="flex flex-1 flex-col">
-        <p className="eyebrow-gold mb-2">{pillar.eyebrow}</p>
-
         <h3 className="font-display text-[20px] sm:text-[21px] font-semibold leading-snug text-[#3B3B3F] group-hover:text-[#242428] transition-colors">
           {pillar.title}
         </h3>
@@ -193,12 +191,6 @@ export const CompanyPillars3D: React.FC<CompanyPillars3DProps> = ({ onSelectPill
     >
       <div className="max-w-[1240px] mx-auto px-5 sm:px-8">
         <Reveal variant="fade-up" className="text-center max-w-3xl mx-auto">
-          <div className="flex items-center justify-center gap-4 mb-3.5">
-            <span className="h-[1px] w-12 sm:w-24 bg-gradient-to-r from-transparent via-[#C99A3B]/45 to-[#C99A3B]/75" />
-            <span className="eyebrow-gold whitespace-nowrap">ARQUITECTURA FINANCIERA</span>
-            <span className="h-[1px] w-12 sm:w-24 bg-gradient-to-l from-transparent via-[#C99A3B]/45 to-[#C99A3B]/75" />
-          </div>
-
           <h2
             id="pillars-3d-heading"
             className="font-display font-medium text-[28px] sm:text-[36px] lg:text-[40px] leading-[1.18] tracking-[-0.015em] text-[#3B3B3F] text-balance"

@@ -56,7 +56,7 @@ export const Hero: React.FC<HeroProps> = ({ ready, onExploreServices, onOpenVide
       className="relative bg-[#080E1C] lg:h-[225vh]"
     >
       {/* Sticky full-viewport edge-to-edge architectural stage on desktop; dramatic full-width stage on mobile */}
-      <div className="relative min-h-[560px] sm:min-h-[650px] lg:sticky lg:top-0 lg:h-screen lg:min-h-[760px] flex items-center justify-center overflow-hidden bg-[#080E1C] pt-28 pb-28 sm:pt-32 sm:pb-32 lg:pt-28 lg:pb-28">
+      <div className="relative min-h-[540px] sm:min-h-[630px] lg:sticky lg:top-0 lg:h-screen lg:min-h-[760px] flex items-center justify-center overflow-hidden bg-[#080E1C] pt-28 pb-16 sm:pt-32 sm:pb-20 lg:pt-28 lg:pb-28">
         {/* Full-Screen Photorealistic 3D Scroll-Frame Architectural Background */}
         <div className="absolute inset-0 z-0 pointer-events-auto">
           <Hero3D
@@ -71,21 +71,7 @@ export const Hero: React.FC<HeroProps> = ({ ready, onExploreServices, onOpenVide
             style={prefersReduced ? undefined : { y: textY }}
             className="flex flex-col items-center"
           >
-            {/* 1. Eyebrow with golden architectural hairlines */}
-            <motion.div
-              initial={prefersReduced ? { opacity: 1 } : { opacity: 0, y: -14 }}
-              animate={ready ? { opacity: 1, y: 0 } : { opacity: 0, y: -14 }}
-              transition={{ duration: 0.75, delay: 0.08, ease: EASE_LUXURY }}
-              className="inline-flex items-center justify-center gap-3 sm:gap-4 mb-4 sm:mb-5"
-            >
-              <span className="hidden sm:block h-[1px] w-10 bg-gradient-to-r from-transparent to-[#F4D078]" />
-              <p className="font-display font-semibold uppercase text-[#F5D282] text-[10px] sm:text-[11.5px] lg:text-[12.5px] tracking-[0.22em] sm:tracking-[0.3em] drop-shadow-[0_2px_10px_rgba(0,0,0,0.8)]">
-                {HERO_CONTENT.eyebrow}
-              </p>
-              <span className="hidden sm:block h-[1px] w-10 bg-gradient-to-l from-transparent to-[#F4D078]" />
-            </motion.div>
-
-            {/* 2. Centered H1 line-by-line mask reveal */}
+            {/* 1. Centered H1 line-by-line mask reveal */}
             <h1 className="font-display font-medium text-white text-[34px] sm:text-[48px] md:text-[56px] lg:text-[66px] xl:text-[74px] leading-[1.06] tracking-[-0.02em] text-balance drop-shadow-[0_8px_32px_rgba(5,9,18,0.75)]">
               <span className="block overflow-hidden pb-0.5 lg:pb-1">
                 <motion.span
@@ -152,7 +138,7 @@ export const Hero: React.FC<HeroProps> = ({ ready, onExploreServices, onOpenVide
           </motion.div>
         </div>
 
-        {/* Clean Modern High-Contrast White "Desliza con el ratón" Button at Bottom Center */}
+        {/* Clean Modern High-Contrast White "Desliza con el ratón" Button (Desktop Only) */}
         <motion.button
           type="button"
           onClick={handleMousePromptClick}
@@ -161,7 +147,7 @@ export const Hero: React.FC<HeroProps> = ({ ready, onExploreServices, onOpenVide
           animate={ready ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 }}
           transition={{ delay: 0.95, duration: 0.8, ease: EASE_LUXURY }}
           data-interactive="true"
-          className="group absolute bottom-6 sm:bottom-8 lg:bottom-9 left-1/2 -translate-x-1/2 z-30 inline-flex items-center gap-3 sm:gap-3.5 rounded-full bg-white hover:bg-[#FAF8F3] border border-black/10 px-5 py-2.5 sm:px-6 sm:py-3 shadow-[0_14px_38px_rgba(0,0,0,0.42),0_0_0_1px_rgba(255,255,255,0.65)] hover:shadow-[0_18px_44px_rgba(0,0,0,0.5)] hover:-translate-y-0.5 transition-all duration-300 cursor-pointer"
+          className="group hidden lg:inline-flex items-center gap-3.5 absolute bottom-9 left-1/2 -translate-x-1/2 z-30 rounded-full bg-white hover:bg-[#FAF8F3] border border-black/10 px-6 py-3 shadow-[0_14px_38px_rgba(0,0,0,0.42),0_0_0_1px_rgba(255,255,255,0.65)] hover:shadow-[0_18px_44px_rgba(0,0,0,0.5)] hover:-translate-y-0.5 transition-all duration-300 cursor-pointer"
         >
           {/* Crisp Modern Mouse Icon in Black */}
           <span className="relative flex items-start justify-center w-[22px] h-[34px] rounded-full border-2 border-[#111114] bg-white p-1 shrink-0">

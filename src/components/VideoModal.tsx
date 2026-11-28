@@ -104,7 +104,6 @@ export const VideoModal: React.FC<VideoModalProps> = ({
             {/* Header Bar */}
             <div className="flex items-center justify-between px-6 py-4 border-b border-[#C99A3B]/15 bg-white">
               <div>
-                <p className="eyebrow-gold">PRESENTACIÓN CORPORATIVA</p>
                 <h2
                   id="video-modal-title"
                   className="font-display text-[17px] font-semibold text-[#3B3B3F]"
@@ -162,9 +161,6 @@ export const VideoModal: React.FC<VideoModalProps> = ({
                     transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
                     className="max-w-xl"
                   >
-                    <p className="font-display text-xs tracking-[0.26em] uppercase text-[#E6BD6A] font-semibold mb-2">
-                      {active.label}
-                    </p>
                     <h3 className="font-display text-2xl sm:text-3xl font-medium leading-tight">
                       {active.headline}
                     </h3>
