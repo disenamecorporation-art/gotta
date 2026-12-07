@@ -13,10 +13,10 @@ interface ExperiencePageViewProps {
 
 const SECTORS = [
   'Todos',
-  'Manufactura e Industria',
-  'Comercio y Retail',
-  'Construcción e Ingeniería',
-  'Servicios Corporativos',
+  'Contratistas e Ingeniería',
+  'Sector Privado',
+  'Administración Pública',
+  'Formación y Expansión',
 ] as const;
 
 export const ExperiencePageView: React.FC<ExperiencePageViewProps> = ({
@@ -44,19 +44,19 @@ export const ExperiencePageView: React.FC<ExperiencePageViewProps> = ({
 
         <Reveal variant="fade-up" className="max-w-3xl">
           <h1 className="font-display font-medium text-[34px] sm:text-[46px] lg:text-[52px] leading-[1.1] tracking-[-0.02em] text-[#3B3B3F] text-balance">
-            Resultados medibles en{' '}
-            <GoldHighlight className="font-semibold">múltiples industrias</GoldHighlight>
+            Soluciones comprobadas en el{' '}
+            <GoldHighlight className="font-semibold">sector privado y público</GoldHighlight>
           </h1>
           <p className="mt-4 text-[15.5px] leading-relaxed text-[#5B5B61]">
-            Filtra por sector productivo para conocer cómo hemos transformado la estructura de
-            costos, el blindaje tributario y el cierre contable de organizaciones en Venezuela.
+            Filtra por segmento para conocer cómo aplicamos auditoría forense, ingeniería de costos
+            (APU), blindaje fiscal, certificaciones SEPC-4 y formación ejecutiva en cada entorno.
           </p>
         </Reveal>
 
         {/* Sector Filter Tabs */}
         <div
           role="tablist"
-          aria-label="Filtrar casos de éxito por industria"
+          aria-label="Filtrar casos de intervención por segmento"
           className="mt-9 flex flex-wrap gap-2 p-2 rounded-2xl bg-[#F5F5F2] border border-[#C99A3B]/15"
         >
           {SECTORS.map((sector) => {
@@ -113,14 +113,15 @@ export const ExperiencePageView: React.FC<ExperiencePageViewProps> = ({
                       <strong className="text-[#3B3B3F]">Desafío:</strong> {item.challenge}
                     </p>
                     <p>
-                      <strong className="text-[#3B3B3F]">Intervención GOTTA:</strong> {item.solution}
+                      <strong className="text-[#3B3B3F]">Intervención Gotta Strategy:</strong>{' '}
+                      {item.solution}
                     </p>
                   </div>
                 </div>
 
                 <div className="mt-6 pt-5 border-t border-[#C99A3B]/15 flex items-end justify-between gap-4">
                   <div>
-                    <p className="font-display text-[30px] font-semibold text-gold-gradient tabular-nums leading-none">
+                    <p className="font-display text-[28px] font-semibold text-gold-gradient tabular-nums leading-none">
                       {item.impactValue}
                     </p>
                     <p className="text-[13px] text-[#3B3B3F] font-medium mt-1">
@@ -145,7 +146,7 @@ export const ExperiencePageView: React.FC<ExperiencePageViewProps> = ({
         <div className="mt-8">
           <h2 className="font-display text-[26px] sm:text-[32px] font-medium text-[#3B3B3F] mb-6">
             Confianza construida con{' '}
-            <GoldHighlight className="font-semibold">resultados verificables</GoldHighlight>
+            <GoldHighlight className="font-semibold">respaldo técnico-legal</GoldHighlight>
           </h2>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -181,7 +182,7 @@ export const ExperiencePageView: React.FC<ExperiencePageViewProps> = ({
             showArrow
             onClick={() => onOpenConsultation()}
           >
-            Evalúa tu Proyecto con GOTTA Strategy
+            Evalúa tu Proyecto con Gotta Strategy
           </MagneticButton>
         </div>
       </div>

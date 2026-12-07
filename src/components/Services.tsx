@@ -180,7 +180,7 @@ const ServiceIcon: React.FC<{ icon: ServiceItem['icon']; reduced: boolean }> = (
       return (
         <svg viewBox="0 0 44 44" fill="none" className="w-10 h-10 text-[#C99A3B]" aria-hidden="true">
           <motion.path
-            d="M7 22L13 15.5C14.5 14 16.8 14 18.5 15.2L22 17.8L25.5 15.2C27.2 14 29.5 14 31 15.5L37 22"
+            d="M5 18L22 10L39 18L22 26L5 18Z"
             stroke="currentColor"
             strokeWidth="1.75"
             strokeLinecap="round"
@@ -188,7 +188,7 @@ const ServiceIcon: React.FC<{ icon: ServiceItem['icon']; reduced: boolean }> = (
             {...strokeAnim}
           />
           <motion.path
-            d="M11.5 25L19.2 31.8C20.8 33.2 23.2 33.2 24.8 31.8L33 24.5"
+            d="M11.5 21.5V30.5C11.5 32.5 16.2 35 22 35C27.8 35 32.5 32.5 32.5 30.5V21.5"
             stroke="currentColor"
             strokeWidth="1.75"
             strokeLinecap="round"
@@ -196,11 +196,10 @@ const ServiceIcon: React.FC<{ icon: ServiceItem['icon']; reduced: boolean }> = (
             {...strokeAnim}
           />
           <motion.path
-            d="M17.5 21.5L22 25.5L27 21M19 27.5L23.5 31.5"
+            d="M36 20V30.5"
             stroke="currentColor"
             strokeWidth="1.75"
             strokeLinecap="round"
-            strokeLinejoin="round"
             {...strokeAnim}
           />
         </svg>

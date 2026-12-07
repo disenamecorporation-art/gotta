@@ -12,27 +12,27 @@ interface VideoModalProps {
 
 const CHAPTERS = [
   {
-    id: 'fiscal',
-    label: '01. Estrategia Fiscal',
-    headline: 'Blindaje legal y planificación tributaria inteligente',
+    id: 'auditoria',
+    label: '01. Auditoría y Forense',
+    headline: 'Auditoría interna, externa y forense con evidencia trazable',
     caption:
-      'Diseñamos estructuras fiscales sólidas y auditables que protegen el patrimonio empresarial en cada ejercicio.',
+      'Detectamos irregularidades, fugas y brechas de control en la administración privada y pública con hallazgos contables, financieros y de campo.',
     image: ASSETS.heroFallback,
   },
   {
-    id: 'contabilidad',
-    label: '02. Contabilidad Corporativa',
-    headline: 'Claridad financiera en tiempo real para la alta dirección',
+    id: 'costos',
+    label: '02. Ingeniería de Costos',
+    headline: 'APU, presupuestos de obra, flotas y licitaciones',
     caption:
-      'Estados financieros transparentes, control interno riguroso y trazabilidad completa en cada operación.',
+      'Traducimos levantamientos técnicos en campo a estructuras presupuestarias competitivas, ejecutables y auditables.',
     image: ASSETS.whyUsImage,
   },
   {
-    id: 'costos',
-    label: '03. Ingeniería de Costos',
-    headline: 'Precisión quirúrgica que maximiza tu rentabilidad',
+    id: 'fiscal-formacion',
+    label: '03. Blindaje, SEPC-4 y Formación',
+    headline: 'Control tributario, certificaciones y capacitación ejecutiva',
     caption:
-      'Analizamos cada estructura de costos y margen operativo para transformar decisiones en resultados reales.',
+      'Asesoramos, arreglamos, controlamos, ejecutamos y guiamos a equipos directivos y operativos mediante cursos, charlas y conferencias.',
     image: ASSETS.ctaBackground,
   },
 ];

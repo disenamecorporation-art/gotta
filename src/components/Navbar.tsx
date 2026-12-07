@@ -306,8 +306,8 @@ export const Navbar: React.FC<NavbarProps> = ({
               >
                 Solicita una Asesoría
               </MagneticButton>
-              <p className="text-center text-xs tracking-[0.22em] text-[#6B6B70] uppercase">
-                Caracas, Venezuela · info@gottastrategy.com
+              <p className="text-center text-xs tracking-[0.18em] text-[#6B6B70]">
+                gottastrategy@gmail.com · @gotta.strategy1
               </p>
             </motion.div>
           </motion.div>

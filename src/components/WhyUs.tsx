@@ -105,10 +105,10 @@ export const WhyUs: React.FC<WhyUsProps> = ({ onLearnMore }) => {
             </div>
           </Reveal>
 
-          {/* Column 3: Benefits List Separated by Thin Vertical Gold Divider */}
+          {/* Column 3: Brand Values List Separated by Thin Vertical Gold Divider */}
           <Reveal variant="fade-right" delay={0.18} className="lg:col-span-3">
             <div className="lg:border-l lg:border-[#C99A3B]/35 lg:pl-7 pt-6 lg:pt-1 border-t lg:border-t-0 border-[#C99A3B]/25">
-              <ul className="space-y-5">
+              <ul className="space-y-4">
                 {WHY_US_SECTION.benefits.map((benefit, idx) => (
                   <motion.li
                     key={benefit.id}
@@ -120,14 +120,19 @@ export const WhyUs: React.FC<WhyUsProps> = ({ onLearnMore }) => {
                       delay: 0.12 + idx * 0.08,
                       ease: [0.22, 1, 0.36, 1],
                     }}
-                    className="group flex items-center gap-3.5"
+                    className="group flex items-start gap-3.5"
                   >
-                    <span className="flex items-center justify-center w-9 h-9 rounded-xl bg-[#C99A3B]/[0.07] group-hover:bg-[#C99A3B]/[0.14] transition-colors shrink-0">
+                    <span className="flex items-center justify-center w-9 h-9 rounded-xl bg-[#C99A3B]/[0.07] group-hover:bg-[#C99A3B]/[0.14] transition-colors shrink-0 mt-0.5">
                       <BenefitIcon icon={benefit.icon} />
                     </span>
-                    <span className="font-display font-medium text-[14.5px] leading-[1.3] text-[#3B3B3F] group-hover:text-[#A97A24] transition-colors">
-                      {benefit.label}
-                    </span>
+                    <div className="min-w-0">
+                      <span className="block font-display font-semibold text-[14px] leading-[1.3] text-[#3B3B3F] group-hover:text-[#A97A24] transition-colors">
+                        {benefit.label}
+                      </span>
+                      <span className="block text-[12px] leading-[1.45] text-[#6B6B70] mt-0.5">
+                        {benefit.detail}
+                      </span>
+                    </div>
                   </motion.li>
                 ))}
               </ul>

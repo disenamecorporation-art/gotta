@@ -29,7 +29,7 @@ interface FormErrors {
   mensaje?: string;
 }
 
-const DEFAULT_SERVICE = 'Planificación Tributaria y Fiscal';
+const DEFAULT_SERVICE = SERVICES_SECTION.items[0].title;
 
 export const ConsultationModal: React.FC<ConsultationModalProps> = ({
   open,
@@ -154,8 +154,8 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({
                     <span className="font-semibold text-gold-gradient">Asesoría Estratégica</span>
                   </h2>
                   <p className="mt-1.5 text-[14px] text-[#6B6B70]">
-                    Un socio director de GOTTA Strategy en Caracas se pondrá en contacto contigo en
-                    menos de 24 horas hábiles.
+                    Atención en Caracas (bajo agenda previa), San Juan de los Morros y canales
+                    digitales · Lunes a Viernes de 8:00 a.m. a 5:00 p.m.
                   </p>
                 </div>
 
@@ -250,7 +250,7 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({
                         type="tel"
                         value={form.telefono}
                         onChange={(e) => handleChange('telefono', e.target.value)}
-                        placeholder="+58 412 123 4567"
+                        placeholder="+58 412 034 8809"
                         className={`${inputBase} ${
                           errors.telefono ? 'border-red-400' : 'border-[#3B3B3F]/12'
                         }`}
@@ -300,7 +300,7 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({
                       rows={3}
                       value={form.mensaje}
                       onChange={(e) => handleChange('mensaje', e.target.value)}
-                      placeholder="Describe brevemente los objetivos fiscales, contables o de costos de tu empresa..."
+                      placeholder="Describe brevemente tu necesidad en auditoría, ingeniería de costos (APU), blindaje fiscal, contabilidad SEPC-4 o formación..."
                       className={`${inputBase} resize-none ${
                         errors.mensaje ? 'border-red-400' : 'border-[#3B3B3F]/12'
                       }`}
@@ -343,8 +343,8 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({
                   Gracias, <span className="text-gold-gradient font-semibold">{form.nombre}</span>
                 </h3>
                 <p className="mt-3 max-w-md text-[14.5px] leading-relaxed text-[#6B6B70]">
-                  Hemos registrado tu consulta para <strong>{form.empresa}</strong> en el área de{' '}
-                  <strong>{form.servicio}</strong>. Nuestro equipo en Caracas te contactará muy
+                  Hemos registrado tu consulta para <strong>{form.empresa}</strong> en{' '}
+                  <strong>{form.servicio}</strong>. El equipo de Gotta Strategy te contactará muy
                   pronto a <strong>{form.correo}</strong>.
                 </p>
 

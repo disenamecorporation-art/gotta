@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
-import { Phone, Mail, MapPin, Linkedin, Instagram, Youtube } from 'lucide-react';
+import { Phone, Mail, MapPin, Instagram } from 'lucide-react';
 import { BRAND, FOOTER_NAV } from '../data/content';
 import { Logo } from './Logo';
 
@@ -59,14 +59,16 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenLegal }) => {
             <h3 className="font-display text-[14px] font-semibold text-[#3B3B3F] mb-3.5">
               Contáctanos
             </h3>
-            <ul className="space-y-3 text-[13.5px] text-[#5B5B61]">
+            <ul className="space-y-2.5 text-[13px] text-[#5B5B61]">
               <li>
                 <a
-                  href={`tel:${BRAND.phone.replace(/\s+/g, '')}`}
+                  href={BRAND.whatsappUrl}
+                  target="_blank"
+                  rel="noreferrer"
                   className="inline-flex items-center gap-2.5 hover:text-[#C99A3B] transition-colors"
                 >
                   <Phone className="w-4 h-4 text-[#C99A3B] shrink-0" strokeWidth={1.75} />
-                  <span className="tabular-nums">{BRAND.phone}</span>
+                  <span className="tabular-nums">{BRAND.phone} (WhatsApp)</span>
                 </a>
               </li>
               <li>
@@ -78,38 +80,37 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenLegal }) => {
                   <span>{BRAND.email}</span>
                 </a>
               </li>
-              <li className="inline-flex items-center gap-2.5">
-                <MapPin className="w-4 h-4 text-[#C99A3B] shrink-0" strokeWidth={1.75} />
-                <span>{BRAND.location}</span>
+              <li className="flex items-start gap-2.5">
+                <MapPin className="w-4 h-4 text-[#C99A3B] shrink-0 mt-0.5" strokeWidth={1.75} />
+                <div className="space-y-1 leading-snug">
+                  <p>{BRAND.locationCaracas}</p>
+                  <p>{BRAND.locationSanJuan}</p>
+                </div>
               </li>
             </ul>
           </div>
 
-          {/* Col 4: Síguenos */}
+          {/* Col 4: Síguenos y Horario */}
           <div className="lg:col-span-2 lg:border-l lg:border-[#3B3B3F]/10 lg:pl-6">
             <h3 className="font-display text-[14px] font-semibold text-[#3B3B3F] mb-3.5">
               Síguenos
             </h3>
-            <div className="flex items-center gap-3">
-              {[
-                { name: 'LinkedIn', href: 'https://linkedin.com', icon: Linkedin },
-                { name: 'Instagram', href: 'https://instagram.com', icon: Instagram },
-                { name: 'YouTube', href: 'https://youtube.com', icon: Youtube },
-              ].map((social) => {
-                const Icon = social.icon;
-                return (
-                  <a
-                    key={social.name}
-                    href={social.href}
-                    target="_blank"
-                    rel="noreferrer"
-                    aria-label={`Seguir a GOTTA Strategy en ${social.name}`}
-                    className="inline-flex items-center justify-center w-9 h-9 rounded-full border border-[#3B3B3F]/12 text-[#3B3B3F] hover:border-[#C99A3B] hover:text-[#C99A3B] hover:-translate-y-0.5 transition-all duration-200"
-                  >
-                    <Icon className="w-4 h-4" strokeWidth={1.8} />
-                  </a>
-                );
-              })}
+            <div className="flex flex-col gap-3">
+              <a
+                href={BRAND.instagramUrl}
+                target="_blank"
+                rel="noreferrer"
+                aria-label="Seguir a Gotta Strategy en Instagram @gotta.strategy1"
+                className="inline-flex items-center gap-2.5 text-[13px] font-medium text-[#3B3B3F] hover:text-[#C99A3B] transition-colors"
+              >
+                <span className="inline-flex items-center justify-center w-9 h-9 rounded-full border border-[#3B3B3F]/12 text-[#3B3B3F] hover:border-[#C99A3B] hover:text-[#C99A3B] transition-all duration-200 shrink-0">
+                  <Instagram className="w-4 h-4" strokeWidth={1.8} />
+                </span>
+                <span>{BRAND.instagramHandle}</span>
+              </a>
+              <p className="text-[12px] leading-relaxed text-[#6B6B70]">
+                {BRAND.schedule}
+              </p>
             </div>
           </div>
 

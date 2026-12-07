@@ -38,19 +38,20 @@ export const ServicesPageView: React.FC<ServicesPageViewProps> = ({
         {/* Page Heading */}
         <Reveal variant="fade-up" className="max-w-3xl">
           <h1 className="font-display font-medium text-[34px] sm:text-[46px] lg:text-[52px] leading-[1.1] tracking-[-0.02em] text-[#3B3B3F] text-balance">
-            Especialidades diseñadas para{' '}
-            <GoldHighlight className="font-semibold">control y rentabilidad</GoldHighlight>
+            Áreas de especialidad para la{' '}
+            <GoldHighlight className="font-semibold">administración privada y pública</GoldHighlight>
           </h1>
           <p className="mt-4 text-[15.5px] leading-relaxed text-[#5B5B61]">
-            Selecciona cualquiera de nuestras cinco áreas de práctica para explorar el alcance
-            técnico, entregables, metodología y preguntas frecuentes.
+            Explora nuestras cinco divisiones especializadas: auditoría y auditoría forense,
+            ingeniería de costos (APU), blindaje tributario, contabilidad y certificaciones SEPC-4,
+            y formación ejecutiva.
           </p>
         </Reveal>
 
         {/* 5 Interactive Service Sub-Tabs */}
         <div
           role="tablist"
-          aria-label="Áreas de servicios GOTTA Strategy"
+          aria-label="Divisiones de servicios Gotta Strategy"
           className="mt-9 flex flex-wrap gap-2 p-2 rounded-2xl bg-[#F5F5F2] border border-[#C99A3B]/15"
         >
           {SERVICE_DETAILS.map((service) => {
@@ -88,11 +89,11 @@ export const ServicesPageView: React.FC<ServicesPageViewProps> = ({
             transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
             className="mt-8 space-y-8"
           >
-            {/* Overview + Impact KPIs */}
+            {/* Overview + Impact Highlights */}
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 items-stretch">
               <div className="lg:col-span-8 rounded-3xl bg-white p-7 sm:p-9 border border-[#C99A3B]/20 shadow-[0_14px_45px_rgba(0,0,0,0.05)] flex flex-col justify-between">
                 <div>
-                  <h2 className="font-display text-[26px] sm:text-[32px] font-semibold text-[#3B3B3F] leading-tight">
+                  <h2 className="font-display text-[25px] sm:text-[31px] font-semibold text-[#3B3B3F] leading-tight">
                     {current.title}
                   </h2>
                   <p className="mt-2 font-display text-[16px] text-[#C99A3B] font-medium">
@@ -106,7 +107,7 @@ export const ServicesPageView: React.FC<ServicesPageViewProps> = ({
                 <div className="mt-7 pt-6 border-t border-[#C99A3B]/15 flex flex-wrap items-center justify-between gap-4">
                   <div className="flex items-center gap-2.5 text-[13px] text-[#5B5B61]">
                     <ShieldCheck className="w-4 h-4 text-[#C99A3B]" />
-                    <span>Diagnóstico confidencial bajo acuerdo NDA</span>
+                    <span>Atención confidencial para el sector privado y público</span>
                   </div>
                   <MagneticButton
                     variant="primary"
@@ -114,12 +115,12 @@ export const ServicesPageView: React.FC<ServicesPageViewProps> = ({
                     showArrow
                     onClick={() => onOpenConsultation(current.title)}
                   >
-                    Solicitar Asesoría en esta Área
+                    Solicitar Asesoría en esta División
                   </MagneticButton>
                 </div>
               </div>
 
-              {/* Impact Metrics Column */}
+              {/* Impact Highlights Column */}
               <div className="lg:col-span-4 rounded-3xl bg-[#181B24] text-white p-7 sm:p-8 flex flex-col justify-between relative overflow-hidden">
                 <div
                   aria-hidden="true"
@@ -127,14 +128,14 @@ export const ServicesPageView: React.FC<ServicesPageViewProps> = ({
                 />
                 <div className="relative z-10">
                   <h3 className="font-display text-[20px] font-medium text-white">
-                    Resultados que respaldan cada proyecto
+                    Estándar técnico en cada intervención
                   </h3>
                 </div>
 
                 <div className="relative z-10 mt-6 space-y-5 divide-y divide-white/10">
                   {current.metrics.map((metric) => (
                     <div key={metric.label} className="pt-4 first:pt-0">
-                      <p className="font-display text-[30px] font-semibold text-[#E8C170] tabular-nums leading-none">
+                      <p className="font-display text-[28px] font-semibold text-[#E8C170] tabular-nums leading-none">
                         {metric.value}
                       </p>
                       <p className="mt-1.5 text-[13.5px] text-white/75">{metric.label}</p>
@@ -142,6 +143,54 @@ export const ServicesPageView: React.FC<ServicesPageViewProps> = ({
                   ))}
                 </div>
               </div>
+            </div>
+
+            {/* Specialized Sub-Areas of the Division */}
+            <div className="rounded-3xl bg-white p-7 sm:p-9 border border-[#C99A3B]/20 shadow-[0_12px_40px_rgba(0,0,0,0.045)]">
+              <h3 className="font-display text-[22px] sm:text-[24px] font-semibold text-[#3B3B3F] mb-6">
+                Líneas de servicio de esta división
+              </h3>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+                {current.subAreas.map((area, idx) => (
+                  <div
+                    key={area.title}
+                    className={`rounded-2xl bg-[#FAFAF8] p-6 border border-[#C99A3B]/15 ${
+                      current.subAreas.length === 3 && idx === 0 ? 'md:col-span-2 bg-gradient-to-br from-[#FCF9F0] to-[#FAFAF8] border-[#C99A3B]/35' : ''
+                    }`}
+                  >
+                    <h4 className="font-display text-[17px] font-semibold text-[#3B3B3F]">
+                      {area.title}
+                    </h4>
+                    <p className="mt-2 text-[14.5px] leading-[1.68] text-[#55555B]">
+                      {area.description}
+                    </p>
+                  </div>
+                ))}
+              </div>
+
+              {/* Transversal Audit Streams (when applicable, e.g., Division A) */}
+              {current.transversalStreams && current.transversalStreams.length > 0 && (
+                <div className="mt-8 pt-7 border-t border-[#C99A3B]/15">
+                  <h4 className="font-display text-[19px] font-semibold text-[#3B3B3F] mb-4">
+                    Vertientes transversales de auditoría
+                  </h4>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    {current.transversalStreams.map((stream) => (
+                      <div
+                        key={stream.title}
+                        className="rounded-2xl bg-white p-5 border border-[#3B3B3F]/8 shadow-[0_6px_22px_rgba(0,0,0,0.03)]"
+                      >
+                        <p className="font-display text-[15.5px] font-semibold text-[#B38325]">
+                          {stream.title}
+                        </p>
+                        <p className="mt-1.5 text-[13.5px] leading-relaxed text-[#5B5B61]">
+                          {stream.description}
+                        </p>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
             </div>
 
             {/* Deliverables + 4-Phase Methodology */}

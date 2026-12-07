@@ -6,6 +6,7 @@ import {
   CheckCircle2,
   ChevronDown,
   Clock,
+  Instagram,
   Mail,
   MapPin,
   Phone,
@@ -23,7 +24,7 @@ type ContactTabKey = 'agendar' | 'oficina' | 'faq';
 
 const TABS: { id: ContactTabKey; label: string }[] = [
   { id: 'agendar', label: 'Agendar Asesoría Directa' },
-  { id: 'oficina', label: 'Oficina Caracas y Horarios' },
+  { id: 'oficina', label: 'Ubicación y Horarios' },
   { id: 'faq', label: 'Preguntas Frecuentes' },
 ];
 
@@ -38,7 +39,7 @@ export const ContactPageView: React.FC<ContactPageViewProps> = ({ onBackHome }) 
     correo: '',
     telefono: '',
     servicio: SERVICES_SECTION.items[0].title,
-    modalidad: 'Presencial en Caracas',
+    modalidad: 'Presencial en Caracas (Bajo agenda previa)',
     mensaje: '',
   });
 
@@ -53,7 +54,7 @@ export const ContactPageView: React.FC<ContactPageViewProps> = ({ onBackHome }) 
     e.preventDefault();
     const nextErrors: Record<string, string> = {};
     if (form.nombre.trim().length < 2) nextErrors.nombre = 'Ingresa tu nombre completo.';
-    if (form.empresa.trim().length < 2) nextErrors.empresa = 'Indica el nombre de tu empresa.';
+    if (form.empresa.trim().length < 2) nextErrors.empresa = 'Indica el nombre de tu organización.';
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.correo.trim())) {
       nextErrors.correo = 'Ingresa un correo electrónico válido.';
     }
@@ -87,12 +88,13 @@ export const ContactPageView: React.FC<ContactPageViewProps> = ({ onBackHome }) 
 
         <Reveal variant="fade-up" className="max-w-3xl">
           <h1 className="font-display font-medium text-[34px] sm:text-[46px] lg:text-[52px] leading-[1.1] tracking-[-0.02em] text-[#3B3B3F] text-balance">
-            Hablemos sobre el futuro{' '}
-            <GoldHighlight className="font-semibold">financiero de tu empresa</GoldHighlight>
+            Hablemos sobre el control y la rentabilidad de{' '}
+            <GoldHighlight className="font-semibold">tu organización</GoldHighlight>
           </h1>
           <p className="mt-4 text-[15.5px] leading-relaxed text-[#5B5B61]">
-            Agenda una reunión confidencial con nuestro equipo en Caracas, consulta nuestros
-            canales directos o revisa las preguntas frecuentes antes de comenzar.
+            Atendemos al sector privado y público en nuestra sede de San Juan de los Morros, en
+            Caracas bajo agenda previa y por canales digitales de lunes a viernes de 8:00 a.m. a
+            5:00 p.m.
           </p>
         </Reveal>
 
@@ -168,14 +170,14 @@ export const ContactPageView: React.FC<ContactPageViewProps> = ({ onBackHome }) 
                           htmlFor="contact-empresa"
                           className="block text-[12.5px] font-medium text-[#3B3B3F] mb-1.5"
                         >
-                          Empresa *
+                          Empresa u Organización *
                         </label>
                         <input
                           id="contact-empresa"
                           type="text"
                           value={form.empresa}
                           onChange={(e) => handleField('empresa', e.target.value)}
-                          placeholder="Ej. Grupo Industrial C.A."
+                          placeholder="Ej. Empresa / Ente / Contratista"
                           className={`${inputBase} ${
                             errors.empresa ? 'border-red-400' : 'border-[#3B3B3F]/12'
                           }`}
@@ -202,7 +204,7 @@ export const ContactPageView: React.FC<ContactPageViewProps> = ({ onBackHome }) 
                           type="email"
                           value={form.correo}
                           onChange={(e) => handleField('correo', e.target.value)}
-                          placeholder="nombre@empresa.com"
+                          placeholder="nombre@organizacion.com"
                           className={`${inputBase} ${
                             errors.correo ? 'border-red-400' : 'border-[#3B3B3F]/12'
                           }`}
@@ -227,7 +229,7 @@ export const ContactPageView: React.FC<ContactPageViewProps> = ({ onBackHome }) 
                           type="tel"
                           value={form.telefono}
                           onChange={(e) => handleField('telefono', e.target.value)}
-                          placeholder="+58 412 123 4567"
+                          placeholder="+58 412 034 8809"
                           className={`${inputBase} ${
                             errors.telefono ? 'border-red-400' : 'border-[#3B3B3F]/12'
                           }`}
@@ -247,7 +249,7 @@ export const ContactPageView: React.FC<ContactPageViewProps> = ({ onBackHome }) 
                           htmlFor="contact-servicio"
                           className="block text-[12.5px] font-medium text-[#3B3B3F] mb-1.5"
                         >
-                          Servicio de interés
+                          División de interés
                         </label>
                         <select
                           id="contact-servicio"
@@ -260,8 +262,8 @@ export const ContactPageView: React.FC<ContactPageViewProps> = ({ onBackHome }) 
                               {item.title}
                             </option>
                           ))}
-                          <option value="Diagnóstico Financiero Integral">
-                            Diagnóstico Financiero Integral
+                          <option value="Diagnóstico Financiero y de Control Integral">
+                            Diagnóstico Financiero y de Control Integral
                           </option>
                         </select>
                       </div>
@@ -279,12 +281,17 @@ export const ContactPageView: React.FC<ContactPageViewProps> = ({ onBackHome }) 
                           onChange={(e) => handleField('modalidad', e.target.value)}
                           className={`${inputBase} border-[#3B3B3F]/12 cursor-pointer`}
                         >
-                          <option value="Presencial en Caracas">Presencial en Caracas</option>
+                          <option value="Presencial en Caracas (Bajo agenda previa)">
+                            Presencial en Caracas (Bajo agenda previa)
+                          </option>
+                          <option value="Oficina San Juan de los Morros">
+                            Oficina San Juan de los Morros
+                          </option>
                           <option value="Videoconferencia Ejecutiva">
                             Videoconferencia Ejecutiva
                           </option>
-                          <option value="Visita Técnica en Planta / Oficina">
-                            Visita Técnica en Planta / Oficina
+                          <option value="Visita Técnica en Obra / Campo">
+                            Visita Técnica en Obra / Campo
                           </option>
                         </select>
                       </div>
@@ -302,7 +309,7 @@ export const ContactPageView: React.FC<ContactPageViewProps> = ({ onBackHome }) 
                         rows={4}
                         value={form.mensaje}
                         onChange={(e) => handleField('mensaje', e.target.value)}
-                        placeholder="Cuéntanos sobre tu empresa, volumen operativo y prioridad financiera o fiscal..."
+                        placeholder="Cuéntanos si requieres auditoría forense/interna/externa, APU y presupuestos, blindaje tributario, certificación SEPC-4 o formación in-company..."
                         className={`${inputBase} resize-none ${
                           errors.mensaje ? 'border-red-400' : 'border-[#3B3B3F]/12'
                         }`}
@@ -317,7 +324,7 @@ export const ContactPageView: React.FC<ContactPageViewProps> = ({ onBackHome }) 
 
                     <div className="pt-2 flex flex-wrap items-center justify-between gap-4">
                       <span className="text-[12.5px] text-[#6B6B70]">
-                        Respuesta de un socio en menos de 24 horas hábiles.
+                        Horario de atención: {BRAND.schedule}
                       </span>
                       <MagneticButton type="submit" variant="primary" size="md" showArrow>
                         Confirmar Solicitud
@@ -335,7 +342,7 @@ export const ContactPageView: React.FC<ContactPageViewProps> = ({ onBackHome }) 
                     <p className="mt-3 max-w-md text-[14.5px] text-[#6B6B70] leading-relaxed">
                       Coordinaremos tu reunión bajo la modalidad <strong>{form.modalidad}</strong>{' '}
                       para <strong>{form.empresa}</strong>. Te escribiremos a{' '}
-                      <strong>{form.correo}</strong>.
+                      <strong>{form.correo}</strong> o por WhatsApp.
                     </p>
                     <div className="mt-6">
                       <MagneticButton
@@ -354,20 +361,22 @@ export const ContactPageView: React.FC<ContactPageViewProps> = ({ onBackHome }) 
               <div className="lg:col-span-4 rounded-3xl bg-[#181B24] text-white p-7 sm:p-8 flex flex-col justify-between">
                 <div>
                   <h2 className="font-display text-[22px] font-medium">
-                    Atención Ejecutiva en Caracas
+                    Canales Directos Gotta Strategy
                   </h2>
                   <p className="mt-2.5 text-[14px] text-white/75 leading-relaxed">
-                    Comunícate directamente con nuestra mesa de atención corporativa para consultas
-                    urgentes o coordinación inmediata.
+                    Comunícate directamente con nuestra mesa de atención corporativa para
+                    coordinación inmediata.
                   </p>
 
                   <ul className="mt-7 space-y-5 text-[14px]">
                     <li className="flex items-start gap-3">
                       <Phone className="w-5 h-5 text-[#E6BD6A] shrink-0 mt-0.5" />
                       <div>
-                        <p className="text-white/60 text-xs">Teléfono / WhatsApp</p>
+                        <p className="text-white/60 text-xs">WhatsApp Corporativo / Atención Directa</p>
                         <a
-                          href={`tel:${BRAND.phone.replace(/\s+/g, '')}`}
+                          href={BRAND.whatsappUrl}
+                          target="_blank"
+                          rel="noreferrer"
                           className="font-medium text-white hover:text-[#E6BD6A] tabular-nums"
                         >
                           {BRAND.phone}
@@ -377,7 +386,7 @@ export const ContactPageView: React.FC<ContactPageViewProps> = ({ onBackHome }) 
                     <li className="flex items-start gap-3">
                       <Mail className="w-5 h-5 text-[#E6BD6A] shrink-0 mt-0.5" />
                       <div>
-                        <p className="text-white/60 text-xs">Correo Electrónico</p>
+                        <p className="text-white/60 text-xs">Correo Electrónico Corporativo</p>
                         <a
                           href={`mailto:${BRAND.email}`}
                           className="font-medium text-white hover:text-[#E6BD6A]"
@@ -387,17 +396,34 @@ export const ContactPageView: React.FC<ContactPageViewProps> = ({ onBackHome }) 
                       </div>
                     </li>
                     <li className="flex items-start gap-3">
-                      <MapPin className="w-5 h-5 text-[#E6BD6A] shrink-0 mt-0.5" />
+                      <Instagram className="w-5 h-5 text-[#E6BD6A] shrink-0 mt-0.5" />
                       <div>
-                        <p className="text-white/60 text-xs">Sede Principal</p>
-                        <p className="text-white/90">{CONTACT_DETAILS.address}</p>
+                        <p className="text-white/60 text-xs">Redes Sociales</p>
+                        <a
+                          href={BRAND.instagramUrl}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="font-medium text-white hover:text-[#E6BD6A]"
+                        >
+                          {BRAND.instagramHandle}
+                        </a>
+                      </div>
+                    </li>
+                    <li className="flex items-start gap-3">
+                      <MapPin className="w-5 h-5 text-[#E6BD6A] shrink-0 mt-0.5" />
+                      <div className="space-y-1.5">
+                        <p className="text-white/60 text-xs">Ubicaciones</p>
+                        <p className="text-white/90 text-[13.5px]">{CONTACT_DETAILS.caracas}</p>
+                        <p className="text-white/80 text-[13px] leading-snug">
+                          San Juan de los Morros: {CONTACT_DETAILS.sanJuan}
+                        </p>
                       </div>
                     </li>
                   </ul>
                 </div>
 
                 <div className="mt-8 pt-5 border-t border-white/10 text-[12.5px] text-white/65">
-                  Confidencialidad corporativa garantizada desde el primer contacto.
+                  {BRAND.schedule}
                 </div>
               </div>
             </motion.div>
@@ -414,10 +440,10 @@ export const ContactPageView: React.FC<ContactPageViewProps> = ({ onBackHome }) 
             >
               <div className="lg:col-span-6 rounded-3xl bg-white p-7 sm:p-9 border border-[#C99A3B]/20 shadow-[0_12px_40px_rgba(0,0,0,0.05)]">
                 <h2 className="font-display text-[24px] font-semibold text-[#3B3B3F]">
-                  Distrito Financiero Las Mercedes
+                  Oficina San Juan de los Morros
                 </h2>
                 <p className="mt-3 text-[15px] leading-relaxed text-[#5B5B61]">
-                  {CONTACT_DETAILS.address}
+                  {CONTACT_DETAILS.sanJuan}
                 </p>
 
                 <div className="mt-6 space-y-4 pt-6 border-t border-[#C99A3B]/15">
@@ -442,12 +468,13 @@ export const ContactPageView: React.FC<ContactPageViewProps> = ({ onBackHome }) 
                 />
                 <div className="relative z-10">
                   <h3 className="font-display text-[24px] font-medium">
-                    Presencia Ejecutiva en Toda Venezuela
+                    Caracas (Bajo Agenda Previa) y Verificaciones en Campo
                   </h3>
                   <p className="mt-3 text-[14.5px] leading-relaxed text-white/75">
-                    Además de nuestra sede principal en Caracas, realizamos visitas técnicas de
-                    levantamiento de costos, auditoría física e inventarios en los principales polos
-                    industriales del país: Valencia, Maracay, Barquisimeto, Maracaibo y Barcelona.
+                    Atendemos reuniones ejecutivas en Caracas bajo agenda previa y realizamos
+                    verificaciones técnicas en campo, levantamientos de APU, auditorías físicas de
+                    inventarios (SEPC-4), obras y flotas para organizaciones privadas y públicas en
+                    todo el país.
                   </p>
                 </div>
 

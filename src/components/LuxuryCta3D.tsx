@@ -17,9 +17,9 @@ interface LuxuryCta3DProps {
 }
 
 const HIGHLIGHTS = [
-  'Diagnóstico confidencial',
-  'Blindaje fiscal a la medida',
-  'Respuesta ejecutiva en 24h',
+  'Sector Privado y Público',
+  'Auditoría Forense, Fiscal y APU',
+  'Caracas y San Juan de los Morros',
 ];
 
 export const LuxuryCta3D: React.FC<LuxuryCta3DProps> = ({
@@ -190,16 +190,16 @@ export const LuxuryCta3D: React.FC<LuxuryCta3DProps> = ({
                   id="luxury-cta-3d-heading"
                   className="font-display font-medium text-[30px] sm:text-[40px] lg:text-[46px] xl:text-[50px] leading-[1.1] tracking-[-0.02em] text-[#2D2D32] text-balance"
                 >
-                  Convierte tus números en una{' '}
+                  Asesoramos, arreglamos, controlamos y{' '}
                   <GoldHighlight className="font-semibold">
-                    ventaja competitiva imparable
+                    blindamos cada resultado
                   </GoldHighlight>
                 </h2>
 
                 <p className="mt-5 text-[15px] sm:text-[16.5px] leading-[1.7] text-[#55555B] max-w-[590px] mx-auto lg:mx-0">
-                  Agenda una sesión privada con nuestros especialistas en estrategia tributaria,
-                  contabilidad corporativa e ingeniería de costos. Diseñamos un plan a la medida para
-                  blindar tu patrimonio y potenciar la rentabilidad real de tu operación.
+                  Integramos bajo una misma firma auditoría interna, externa y forense, ingeniería
+                  de costos (APU), blindaje tributario, certificaciones SEPC-4 y formación
+                  ejecutiva para organizaciones privadas y públicas.
                 </p>
 
                 {/* Three Crisp Executive Assurances */}

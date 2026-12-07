@@ -8,6 +8,7 @@ export interface ServiceItem {
 export interface WhyUsBenefit {
   id: string;
   label: string;
+  detail: string;
   icon: 'shield' | 'chart' | 'diamond' | 'handshake' | 'target';
 }
 
@@ -26,12 +27,20 @@ export const BRAND = {
   shortName: 'GOTTA',
   tagline: 'STRATEGY',
   logoUrl: 'https://i.postimg.cc/8PNL1V3N/logoweb2.png',
-  phone: '+58 412 123 4567',
-  email: 'info@gottastrategy.com',
-  location: 'Caracas, Venezuela',
-  mottoLine1: 'ESTRATEGIA QUE',
-  mottoLine2: 'IMPULSA TU NEGOCIO',
-  copyright: '© 2025 GOTTA Strategy. Todos los derechos reservados.',
+  phone: '+58 412 034 8809',
+  phoneRaw: '+584120348809',
+  whatsappUrl: 'https://wa.me/584120348809',
+  email: 'gottastrategy@gmail.com',
+  instagramHandle: '@gotta.strategy1',
+  instagramUrl: 'https://instagram.com/gotta.strategy1',
+  location: 'Caracas (bajo agenda previa) · San Juan de los Morros',
+  locationCaracas: 'Caracas: Bajo agenda previa.',
+  locationSanJuan:
+    'San Juan de los Morros: Urb. Pariapan, Sector 1, Vereda 14, Qta #10, 2da planta, Oficina Nro. 1.',
+  schedule: 'Lunes a Viernes de 8:00 a.m. a 5:00 p.m.',
+  mottoLine1: 'CONTROL ABSOLUTO Y',
+  mottoLine2: 'RESPALDO TÉCNICO-LEGAL',
+  copyright: '© 2025 Gotta Strategy. Todos los derechos reservados.',
 } as const;
 
 export const ASSETS = {
@@ -95,134 +104,136 @@ export const NAV_LINKS = [
 ] as const;
 
 export const HERO_CONTENT = {
-  eyebrow: 'ESTRATEGIA • PRECISIÓN • RENTABILIDAD',
-  titleLine1: 'Tu aliado estratégico',
-  titleLine2Prefix: 'en ',
-  titleLine2Highlight: 'finanzas y costos',
+  eyebrow: 'CONTROL • AUDITORÍA • RENTABILIDAD',
+  titleLine1: 'Tu arquitecto financiero en',
+  titleLine2Prefix: '',
+  titleLine2Highlight: 'auditoría, fiscalidad y costos',
   description:
-    'En GOTTA Strategy unimos la estrategia fiscal, la contabilidad corporativa y el análisis de costos para brindarte control absoluto, blindaje legal y máxima rentabilidad.',
+    'Gotta Strategy es una firma de consultoría corporativa, financiera, fiscal, de auditoría y de ingeniería de costos concebida para otorgar control absoluto, rentabilidad y respaldo técnico-legal a organizaciones del sector privado y público.',
   primaryCta: 'Conoce Nuestros Servicios',
-  secondaryCta: 'Ver Video',
+  secondaryCta: 'Ver Presentación',
 } as const;
 
 export const SERVICES_SECTION = {
-  eyebrow: 'NUESTROS SERVICIOS',
-  titlePrefix: 'Soluciones integrales para un ',
-  titleHighlight: 'crecimiento seguro',
+  eyebrow: 'ÁREAS DE ESPECIALIDAD',
+  titlePrefix: 'Cinco divisiones especializadas para el ',
+  titleHighlight: 'sector privado y público',
   items: [
     {
-      id: 'planificacion-tributaria',
-      title: 'Planificación Tributaria y Fiscal',
-      description: 'Optimiza tu carga impositiva con respaldo legal.',
-      icon: 'tax',
-    },
-    {
-      id: 'contabilidad-corporativa',
-      title: 'Contabilidad Corporativa',
-      description: 'Orden y transparencia en tus finanzas.',
-      icon: 'accounting',
+      id: 'auditoria-forense',
+      title: 'Auditoría, Aseguramiento y Forense',
+      description: 'Auditoría interna, externa y forense con evidencia técnica trazable.',
+      icon: 'audit',
     },
     {
       id: 'ingenieria-costos',
       title: 'Ingeniería y Análisis de Costos',
-      description: 'Precisión quirúrgica en cada proyecto.',
+      description: 'APU, presupuestos de obra, flotas, licitaciones y levantamientos de campo.',
       icon: 'costs',
     },
     {
-      id: 'auditoria-control',
-      title: 'Auditoría y Control',
-      description: 'Confianza en cada número y proceso.',
-      icon: 'audit',
+      id: 'blindaje-tributario',
+      title: 'División Fiscal y Blindaje Tributario',
+      description: 'Planificación fiscal, regularización y defensa técnica ante fiscalizaciones.',
+      icon: 'tax',
     },
     {
-      id: 'consultoria-empresarial',
-      title: 'Consultoría Empresarial',
-      description: 'Decisiones estratégicas para crecer.',
+      id: 'contabilidad-certificaciones',
+      title: 'Contabilidad Corporativa y Certificaciones',
+      description: 'Saneamiento contable, nómina, certificaciones SEPC-4 y control de gestión.',
+      icon: 'accounting',
+    },
+    {
+      id: 'formacion-ejecutiva',
+      title: 'Formación Ejecutiva: Cursos y Conferencias',
+      description: 'Cursos técnicos, charlas in-company y conferencias de alto impacto.',
       icon: 'consulting',
     },
   ] as ServiceItem[],
 };
 
 export const WHY_US_SECTION = {
-  eyebrow: '¿POR QUÉ ELEGIRNOS?',
-  titleLine1: 'Más que consultores,',
-  titleLine2Prefix: 'somos ',
-  titleLine2Highlight: 'estrategas',
+  eyebrow: 'QUIÉNES SOMOS',
+  titleLine1: 'No somos gestores,',
+  titleLine2Prefix: 'somos tu ',
+  titleLine2Highlight: 'arquitecto financiero',
   description:
-    'En GOTTA Strategy transformamos la complejidad financiera en control absoluto. Aplicamos un enfoque integral que protege tu patrimonio, optimiza tus recursos y potencia tu rentabilidad.',
-  cta: 'Conoce Más',
+    'Actuamos como el arquitecto financiero, auditor y director de operaciones de los números de nuestros clientes. Integramos bajo una misma firma el blindaje fiscal-tributario, la contabilidad corporativa y la auditoría (interna, externa y forense), junto con una división especializada en ingeniería y análisis de costos.',
+  cta: 'Conoce Nuestro Ciclo de Valor',
   benefits: [
     {
       id: 'precision-costos',
       label: 'Precisión Quirúrgica en Costos',
-      icon: 'shield',
+      detail: 'Capacidad técnica para desglosar, auditar y blindar cada centavo de la operación.',
+      icon: 'target',
     },
     {
       id: 'vision-fiscal',
       label: 'Visión Fiscal Estratégica',
+      detail: 'Anticipación tributaria para proteger el patrimonio y evitar sanciones.',
       icon: 'chart',
+    },
+    {
+      id: 'rigor-auditor',
+      label: 'Rigor Auditor y Forense',
+      detail: 'Mirada crítica, investigativa y objetiva para detectar irregularidades y cerrar brechas.',
+      icon: 'shield',
     },
     {
       id: 'versatilidad-integral',
       label: 'Versatilidad Integral',
+      detail: 'Dominio simultáneo de la alta gerencia financiera y la realidad de campo en lo público y privado.',
       icon: 'diamond',
     },
     {
-      id: 'solidez-operativa',
-      label: 'Solidez Operativa',
+      id: 'resultados-formacion',
+      label: 'Enfoque en Resultados y Formación',
+      detail: 'No solo resolvemos problemas; dejamos sistemas ordenados y equipos capacitados.',
       icon: 'handshake',
-    },
-    {
-      id: 'enfoque-negocio',
-      label: 'Enfoque de Negocio',
-      icon: 'target',
     },
   ] as WhyUsBenefit[],
 };
 
 export const STATS_ITEMS: StatItem[] = [
   {
-    id: 'proyectos',
-    value: 500,
-    prefix: '+',
-    label: 'Proyectos Ejecutados',
-    icon: 'chart',
-  },
-  {
-    id: 'experiencia',
-    value: 10,
-    prefix: '+',
-    suffix: ' Años',
-    label: 'de Experiencia',
+    id: 'divisiones',
+    value: 5,
+    label: 'Divisiones Especializadas',
     icon: 'briefcase',
   },
   {
-    id: 'compromiso',
-    value: 100,
-    suffix: '%',
-    label: 'Compromiso',
+    id: 'ciclo-valor',
+    value: 6,
+    label: 'Etapas del Ciclo de Valor',
+    icon: 'chart',
+  },
+  {
+    id: 'cobertura',
+    staticTitle: 'Privado y Público',
+    label: 'Cobertura técnica integral',
     icon: 'shield',
   },
   {
-    id: 'resultados',
-    staticTitle: 'Resultados Reales',
-    label: 'para tu negocio',
+    id: 'estandar',
+    staticTitle: 'SEPC-4 · APU',
+    label: 'Rigor técnico y legal',
     icon: 'trophy',
   },
 ];
 
 export const CTA_BANNER_CONTENT = {
-  titleLine1: 'Tu estrategia financiera,',
-  titleLine2Highlight: 'en manos expertas',
+  titleLine1: 'Control absoluto y respaldo técnico-legal,',
+  titleLine2Highlight: 'en una sola firma',
   description:
-    'Agenda una asesoría y descubre cómo GOTTA Strategy puede llevar tu negocio al siguiente nivel.',
+    'Agenda tu reunión en Caracas (bajo agenda previa) o en nuestra oficina de San Juan de los Morros, de lunes a viernes de 8:00 a.m. a 5:00 p.m.',
   cta: 'Solicita una Asesoría',
 } as const;
 
 export const FOOTER_NAV = [
   { label: 'Inicio', href: '#inicio' },
-  { label: 'Nosotros', href: '#nosotros' },
   { label: 'Servicios', href: '#servicios' },
+  { label: 'Nosotros', href: '#nosotros' },
+  { label: 'Experiencia', href: '#experiencia' },
   { label: 'Contacto', href: '#contacto' },
 ] as const;
 
@@ -231,19 +242,19 @@ export const LEGAL_DOCUMENTS = {
     title: 'Política de Privacidad',
     updated: 'Última actualización: 2025',
     paragraphs: [
-      'En GOTTA Strategy valoramos la confidencialidad corporativa y protegemos estrictamente toda la información suministrada por nuestros clientes, prospectos y aliados comerciales.',
-      'Los datos recopilados mediante nuestros formularios de solicitud de asesoría (nombre, empresa, correo electrónico, teléfono y detalles del requerimiento) se utilizan exclusivamente para coordinar reuniones diagnósticas y preparar propuestas técnicas a medida.',
-      'No comercializamos, cedemos ni transferimos datos a terceros ajenos a la prestación directa de nuestros servicios profesionales de consultoría fiscal, contable y de ingeniería de costos en Caracas, Venezuela.',
-      'Puede solicitar la actualización o eliminación de sus datos en cualquier momento escribiendo a info@gottastrategy.com.',
+      'En Gotta Strategy valoramos la confidencialidad corporativa e institucional y protegemos estrictamente toda la información suministrada por nuestros clientes, aliados y participantes de programas de formación.',
+      'Los datos recopilados mediante nuestros formularios de solicitud de asesoría (nombre, organización, correo electrónico, teléfono y detalles del requerimiento) se utilizan exclusivamente para coordinar diagnósticos, propuestas técnicas y agendas ejecutivas.',
+      'No comercializamos, cedemos ni transferimos datos a terceros ajenos a la prestación directa de nuestros servicios de auditoría (interna, externa y forense), ingeniería de costos, blindaje tributario, contabilidad corporativa y formación ejecutiva.',
+      'Puede solicitar la actualización o eliminación de sus datos en cualquier momento escribiendo a gottastrategy@gmail.com o vía WhatsApp corporativo al +58 412 034 8809.',
     ],
   },
   terminos: {
     title: 'Términos y Condiciones',
     updated: 'Última actualización: 2025',
     paragraphs: [
-      'El contenido publicado en el sitio web de GOTTA Strategy tiene carácter estrictamente informativo y corporativo. Ninguna sección constituye dictamen tributario, auditoría formal ni asesoría legal vinculante sin un acuerdo de servicios suscrito.',
-      'Cada intervención en planificación tributaria, contabilidad corporativa, ingeniería de costos o auditoría se rige por el alcance técnico, cronograma y acuerdo de confidencialidad definidos de forma bilateral con cada organización.',
-      'Todos los signos distintivos, logotipos, arquitectura visual y textos de esta plataforma son propiedad de GOTTA Strategy. Queda prohibida su reproducción no autorizada.',
+      'El contenido publicado en el sitio web de Gotta Strategy tiene carácter informativo y corporativo. Ninguna sección sustituye un dictamen formal de auditoría, certificación profesional (SEPC-4), estructuración de APU o asesoría tributaria vinculante sin un acuerdo de servicios suscrito.',
+      'Cada intervención en la administración privada o pública se rige por el alcance técnico, cronograma, entregables y acuerdo de confidencialidad definidos de forma bilateral con cada organización.',
+      'Todos los signos distintivos, logotipos, metodologías y textos de esta plataforma son propiedad de Gotta Strategy (@gotta.strategy1). Queda prohibida su reproducción no autorizada.',
     ],
   },
 } as const;
