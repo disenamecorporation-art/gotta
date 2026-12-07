@@ -9,9 +9,10 @@ import {
   Instagram,
   Mail,
   MapPin,
+  MessageCircle,
   Phone,
 } from 'lucide-react';
-import { BRAND, SERVICES_SECTION } from '../../data/content';
+import { BRAND, SERVICES_SECTION, buildWhatsAppInquiryUrl } from '../../data/content';
 import { CONTACT_DETAILS } from '../../data/detailedContent';
 import { GoldHighlight, Reveal } from '../Reveal';
 import { MagneticButton } from '../MagneticButton';
@@ -32,6 +33,7 @@ export const ContactPageView: React.FC<ContactPageViewProps> = ({ onBackHome }) 
   const [activeTab, setActiveTab] = useState<ContactTabKey>('agendar');
   const [openFaq, setOpenFaq] = useState<number | null>(0);
   const [submitted, setSubmitted] = useState(false);
+  const [whatsappUrl, setWhatsappUrl] = useState('');
 
   const [form, setForm] = useState({
     nombre: '',
@@ -67,7 +69,17 @@ export const ContactPageView: React.FC<ContactPageViewProps> = ({ onBackHome }) 
 
     setErrors(nextErrors);
     if (Object.keys(nextErrors).length === 0) {
+      const targetUrl = buildWhatsAppInquiryUrl(form);
+      setWhatsappUrl(targetUrl);
       setSubmitted(true);
+
+      const link = document.createElement('a');
+      link.href = targetUrl;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
     }
   };
 
@@ -324,10 +336,10 @@ export const ContactPageView: React.FC<ContactPageViewProps> = ({ onBackHome }) 
 
                     <div className="pt-2 flex flex-wrap items-center justify-between gap-4">
                       <span className="text-[12.5px] text-[#6B6B70]">
-                        Horario de atención: {BRAND.schedule}
+                        Envío directo a WhatsApp ({BRAND.phone}) · {BRAND.schedule}
                       </span>
                       <MagneticButton type="submit" variant="primary" size="md" showArrow>
-                        Confirmar Solicitud
+                        Enviar por WhatsApp
                       </MagneticButton>
                     </div>
                   </form>
@@ -337,14 +349,24 @@ export const ContactPageView: React.FC<ContactPageViewProps> = ({ onBackHome }) 
                       <CheckCircle2 className="w-9 h-9 text-[#C99A3B]" />
                     </div>
                     <h2 className="font-display text-[26px] font-semibold text-[#3B3B3F]">
-                      Gracias, {form.nombre}
+                      ¡Listo, {form.nombre}!
                     </h2>
                     <p className="mt-3 max-w-md text-[14.5px] text-[#6B6B70] leading-relaxed">
-                      Coordinaremos tu reunión bajo la modalidad <strong>{form.modalidad}</strong>{' '}
-                      para <strong>{form.empresa}</strong>. Te escribiremos a{' '}
-                      <strong>{form.correo}</strong> o por WhatsApp.
+                      Tu solicitud para <strong>{form.empresa}</strong> ({form.modalidad}) fue
+                      enviada directo a nuestro WhatsApp corporativo (<strong>{BRAND.phone}</strong>
+                      ). Si no se abrió automáticamente, haz clic abajo.
                     </p>
-                    <div className="mt-6">
+                    <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
+                      <a
+                        href={whatsappUrl || BRAND.whatsappUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        data-interactive="true"
+                        className="btn-gold-primary inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-[14px] font-medium text-white"
+                      >
+                        <MessageCircle className="w-4 h-4" />
+                        <span>Abrir Chat en WhatsApp</span>
+                      </a>
                       <MagneticButton
                         variant="secondary"
                         size="sm"

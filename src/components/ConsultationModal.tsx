@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { X, CheckCircle2, AlertCircle } from 'lucide-react';
-import { SERVICES_SECTION } from '../data/content';
+import { X, CheckCircle2, AlertCircle, MessageCircle } from 'lucide-react';
+import { BRAND, SERVICES_SECTION, buildWhatsAppInquiryUrl } from '../data/content';
 import { Logo } from './Logo';
 import { MagneticButton } from './MagneticButton';
 
@@ -46,6 +46,7 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({
   });
   const [errors, setErrors] = useState<FormErrors>({});
   const [submitted, setSubmitted] = useState(false);
+  const [whatsappUrl, setWhatsappUrl] = useState('');
 
   useEffect(() => {
     if (open) {
@@ -95,7 +96,17 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({
     const validationErrors = validate();
     setErrors(validationErrors);
     if (Object.keys(validationErrors).length === 0) {
+      const targetUrl = buildWhatsAppInquiryUrl(form);
+      setWhatsappUrl(targetUrl);
       setSubmitted(true);
+
+      const link = document.createElement('a');
+      link.href = targetUrl;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
     }
   };
 
@@ -315,10 +326,10 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({
 
                   <div className="pt-2 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
                     <p className="text-[12px] text-[#6B6B70]">
-                      Confidencialidad corporativa garantizada.
+                      Se enviará directo a nuestro WhatsApp ({BRAND.phone}).
                     </p>
                     <MagneticButton type="submit" variant="primary" size="md" showArrow>
-                      Enviar Solicitud
+                      Enviar por WhatsApp
                     </MagneticButton>
                   </div>
                 </form>
@@ -340,16 +351,26 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({
                 </motion.div>
 
                 <h3 className="font-display text-[26px] font-medium text-[#3B3B3F]">
-                  Gracias, <span className="text-gold-gradient font-semibold">{form.nombre}</span>
+                  ¡Listo, <span className="text-gold-gradient font-semibold">{form.nombre}</span>!
                 </h3>
                 <p className="mt-3 max-w-md text-[14.5px] leading-relaxed text-[#6B6B70]">
-                  Hemos registrado tu consulta para <strong>{form.empresa}</strong> en{' '}
-                  <strong>{form.servicio}</strong>. El equipo de Gotta Strategy te contactará muy
-                  pronto a <strong>{form.correo}</strong>.
+                  Tu mensaje para <strong>{form.empresa}</strong> fue preparado y redirigido directo
+                  a nuestro WhatsApp corporativo (<strong>{BRAND.phone}</strong>). Si no se abrió
+                  automáticamente, pulsa el botón de abajo.
                 </p>
 
-                <div className="mt-7">
-                  <MagneticButton variant="primary" size="md" onClick={onClose}>
+                <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
+                  <a
+                    href={whatsappUrl || BRAND.whatsappUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    data-interactive="true"
+                    className="btn-gold-primary inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-[14px] font-medium text-white"
+                  >
+                    <MessageCircle className="w-4 h-4" />
+                    <span>Abrir Chat en WhatsApp</span>
+                  </a>
+                  <MagneticButton variant="secondary" size="sm" onClick={onClose}>
                     Volver al Sitio
                   </MagneticButton>
                 </div>

@@ -40,8 +40,33 @@ export const BRAND = {
   schedule: 'Lunes a Viernes de 8:00 a.m. a 5:00 p.m.',
   mottoLine1: 'CONTROL ABSOLUTO Y',
   mottoLine2: 'RESPALDO TÉCNICO-LEGAL',
-  copyright: '© 2025 Gotta Strategy. Todos los derechos reservados.',
+  copyright: '© 2025 Gotta Strategy. Todos los derechos reservados. · Hecho por Legaint Corporation',
 } as const;
+
+export function buildWhatsAppInquiryUrl(payload: {
+  nombre: string;
+  empresa: string;
+  correo: string;
+  telefono: string;
+  servicio: string;
+  modalidad?: string;
+  mensaje: string;
+}): string {
+  const lines = [
+    'Hola equipo de *Gotta Strategy*, solicito una asesoría desde la web:',
+    '',
+    `*Nombre:* ${payload.nombre.trim()}`,
+    `*Empresa / Organización:* ${payload.empresa.trim()}`,
+    `*Correo:* ${payload.correo.trim()}`,
+    `*Teléfono:* ${payload.telefono.trim()}`,
+    `*División de interés:* ${payload.servicio}`,
+  ];
+  if (payload.modalidad) {
+    lines.push(`*Modalidad preferida:* ${payload.modalidad}`);
+  }
+  lines.push(`*Mensaje:* ${payload.mensaje.trim()}`);
+  return `${BRAND.whatsappUrl}?text=${encodeURIComponent(lines.join('\n'))}`;
+}
 
 export const ASSETS = {
   whyUsImage: '/src/assets/images/why_us_financial_charts_1795811817987.jpg',
